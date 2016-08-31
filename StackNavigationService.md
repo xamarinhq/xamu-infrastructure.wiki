@@ -42,7 +42,7 @@ You must register each unique page you want to navigate to with the service. Thi
 public static class AppPages
 {
    public const string Page1 = "Page1Key-Must-Be-Unique-String";
-   public const string Page2 = "AnyTextWillDo-AsLongAsItsUnique;
+   public const string Page2 = "AnyTextWillDo-AsLongAsItsUnique";
    ...
 }
 
