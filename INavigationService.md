@@ -5,8 +5,6 @@ The `INavigationService` provides a simple abstraction for a navigation service 
 The pages are identified using string-based keys and must be registered in the app somewhere (typically in the `App` constructor).
 
 ### Methods
-* `RegisterPage` : registers a `Page` with a string-based key.
-* `UnregisterPage` : removes a page from the registration DB.
 * `NavigateAsync` : navigates to a page specified by the string-based key. Can optionally provide the `BindingContext`.
 * `CanGoBack` : Returns true/false if a page is on the back-navigation stack.
 * `GoBackAsync` : Pops the first `Page` off the back-navigation stack and displays it.
@@ -19,19 +17,6 @@ The pages are identified using string-based keys and must be registered in the a
 /// </summary>
 public interface INavigationService
 {
-    /// <summary>
-    /// Register a Forms page with a key.
-    /// </summary>
-    /// <param name="pageKey">Page key (string).</param>
-    /// <param name="creator">Creator function to return a Page.</param>
-    void RegisterPage(string pageKey, Func<Page> creator);
-
-    /// <summary>
-    /// Unregister a known page from the navigation system.
-    /// </summary>
-    /// <param name="pageKey">Page key.</param>
-    void UnregisterPage(string pageKey);
-
     /// <summary>
     /// Navigate to a page using the known key.
     /// </summary>
