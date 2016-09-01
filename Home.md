@@ -7,6 +7,7 @@ This is a list of the reusable classes included in the library. Most are indepen
 ## Behaviors
 * [EventToCommandBehavior](EventToCommandBehavior) - used to handle a .NET event as a Command.
 * [PickerBindBehavior](PickerBindBehavior) - used to data bind a `Picker` to a set of properties in a ViewModel.
+* [NumericValidationBehavior](NumericValidationBehavior) - restricts an `Entry` to only support numeric values.
 
 ## Controls
 * [ItemsControl](ItemsControl) - a simple bindable template creator which will instantiate a set of `Label` elements or `DataTemplate` driven elements from a bound list. Similar to a `ListView`, but the produced content is not scrollable, nor does it provide any interactivity outside the generate content.
@@ -16,6 +17,7 @@ This is a list of the reusable classes included in the library. Most are indepen
 * [IntegerToBooleanConverter](IntegerToBooleanConverter) - a value converter which converts an integer value into a boolean.
 * [NotBooleanConverter](NotBooleanConverter) - a value converter which flips the value of a boolean.
 * [NullOrEmptyBooleanConverter](NullOrEmptyBooleanConverter) - a value converter which takes an object/string and turns it into a boolean.
+* [ImageResourceConverter](ImageResourceConverter) - a value converter to load an ImageSource from embedded resources so you can data bind an Image from a ViewModel.
 
 ## Collections
 * [GroupedObservableCollection](GroupedObservableCollection) - used to hold observable grouped collections for `ListView`.
@@ -50,4 +52,4 @@ This is a list of the reusable classes included in the library. Most are indepen
 ## Services
 * [DependencyServiceWrapper](DependencyServiceWrapper) - a wrapper around Xamarin.Forms static `DependencyService` class to turn it into a service based on `IDependencyService`.
 * [FormsMessageVisualizerService](FormsMessageVisualizerService) - a wrapper around Xamarin.Forms `Page.DisplayAlert` method to turn it into a service based on `IMessageVisualizerService`.
-* [StackNavigationService](StackNavigationService) - an example service which implements the included `INavigationService` and supports basic stack-based navigation through Xamarin.Forms.
+* [FormsNavigationPageService](FormsNavigationPageService) - an example service which implements the included `INavigationService` and supports basic stack-based navigation through Xamarin.Forms.
