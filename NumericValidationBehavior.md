@@ -8,7 +8,8 @@ The `NumericValidationBehavior` class is a custom Xamarin.Forms behavior which c
 * `InvalidColor` : Color to use for an invalid entry. Defaults to `Color.Red`.
 
 ### Example
-```
+
+```csharp
 <Entry Text="{Binding Amount, Mode=TwoWay}">
    <Entry.Behaviors>
       <inf:NumericValidationBehavior AllowDecimal="true" InvalidColor="Orange" />
