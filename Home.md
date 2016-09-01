@@ -5,7 +5,15 @@ You can call the static `XamUInfrastructure.Init` method to do the common initia
 * `FormsMessageVisualizerService` => `IMessageVisualizerService`
 * `DependencyServiceWrapper` => `IDependencyService`
 
-This is an _optional_ call - if you decide to use your own implementations, or want to use a different IoC container, then omit this call and register the services on your own.
+This is an _optional_ call - if you decide to use your own implementations, or want to use a different IoC container, then omit this call and register the services on your own. The static initializer returns the dependency service wrapper abstraction which you can pass around your app to locate services.
+
+```
+// Initialize our services
+IDependencyService ds = XamUInfrastructure.Init();
+ds.Register<MainViewModel>();
+ds.Register<ISomeOtherService, SomeImplementation>();
+...
+```
 
 # Available Types
 This is a list of the reusable classes included in the library. Most are independent and have not required dependencies on each other so you can pick and choose what you utilize in your code. For example you can choose to use the message visualizer service but not the navigation service.
