@@ -1,3 +1,12 @@
+# Initializing the library
+You can call the static `XamUInfrastructure.Init` method to do the common initialization tasks. This should only be called once. It registers each of the built-in implementations with the defined abstractions:
+
+`FormsNavigationPageService` => `INavigationService`
+`FormsMessageVisualizerService` => `IMessageVisualizerService`
+`DependencyServiceWrapper` => `IDependencyService`
+
+This is an _optional_ call - if you decide to use your own implementations, or want to use a different IoC container, then omit this call and register the services on your own.
+
 # Available Types
 This is a list of the reusable classes included in the library. Most are independent and have not required dependencies on each other so you can pick and choose what you utilize in your code. For example you can choose to use the message visualizer service but not the navigation service.
 
