@@ -9,7 +9,7 @@ This is an _optional_ call - if you decide to use your own implementations, or w
 
 ```
 // Initialize our services
-IDependencyService ds = XamUInfrastructure.Init();
+IDependencyService ds = XamarinUniversity.Services.XamUInfrastructure.Init();
 ds.Register<MainViewModel>();
 ds.Register<ISomeOtherService, SomeImplementation>();
 ...
