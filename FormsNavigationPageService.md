@@ -1,6 +1,6 @@
-## StackNavigationService
+## FormsNavigationPageService
 
-The `StackNavigationService` provides a simple implementation of the [INavigationService](INavigationService) interface by using the built-in Xamarin.Forms `NavigationPage` support.
+The `FormsNavigationPageService ` provides a simple implementation of the [INavigationService](INavigationService) interface by using the built-in Xamarin.Forms `NavigationPage` support.
 
 ### Usage
 
@@ -22,7 +22,7 @@ public class App
 {
    public App()
    {
-      DependencyService.Register<INavigationService,StackNavigationService>();
+      DependencyService.Register<INavigationService, FormsNavigationPageService>();
       ...
    }
 }
@@ -34,15 +34,15 @@ The Application main page must be a `NavigationPage`, or you can use a `MasterDe
 
 #### Register your pages and actions
 
-You must register each unique page you want to navigate to with the service. This is commonly done in the `App` constructor. The `RegisterPage` method takes the string-based key and a delegate which will be called when a navigation is requested to that key - it must return a `Page` or `null` to cancel the navigation request and do nothing. If a `Page` is returned, then the class will use the Forms `INavigation` interface to navigate to the specified page.
+You must register each unique page you want to navigate to with the service. This is commonly done in the `App` constructor. The `RegisterPage` method takes an object-based key and a delegate which will be called when a navigation is requested to that key - it must return a `Page` or `null` to cancel the navigation request and do nothing. If a `Page` is returned, then the class will use the Forms `INavigation` interface to navigate to the specified page.
 
 **Note:** `RegisterPage` is not exposed on the interface to avoid the exposure of the `Page` type to the users of the abstraction. You must cast the returned interface to the implementation type to register your pages.
 
 ```csharp
-public static class AppPages
+public enum AppPages
 {
-   public const string Page1 = "Page1Key-Must-Be-Unique-String";
-   public const string Page2 = "AnyTextWillDo-AsLongAsItsUnique";
+   Page1,
+   Page2,
    ...
 }
 
