@@ -15,7 +15,7 @@ To use this service, you must do several things:
 
 #### Register the implementation
 
-Here's an example of registering the service with the built-in `DependencyService`:
+You can either call the static `XamUInfrastructure.Init` method to register the service, or register it yourself through your own container. Here's an example of manually registering the service with the built-in `DependencyService`:
 
 ```csharp
 public class App
