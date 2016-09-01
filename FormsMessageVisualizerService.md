@@ -4,7 +4,20 @@ The `FormsMessageVisualizerService` provides a simple wrapper around the Xamarin
 
 ### Usage
 
-To use this, you must associate this type with the interface. If you are using the `DependencyService`, you can do that in your `App` constructor:
+You can either call the static `XamUInfrastructure.Init` method to register the service, or register it yourself through your own container. Here's an example of manually registering the service with the built-in `DependencyService`:
+
+```csharp
+public class App
+{
+   public App()
+   {
+      XamarinUniversity.Services.XamUInfrastructure.Init();
+      ...
+   }
+}
+```
+
+or:
 
 ```csharp
 public class App
@@ -12,8 +25,8 @@ public class App
    public App()
    {
       DependencyService.Register<IMessageVisualizerService, FormsMessageVisualizerService>();
+      ...
    }
-   ...
 }
 ```
 
