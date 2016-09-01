@@ -22,6 +22,19 @@ public class App
 {
    public App()
    {
+      XamarinUniversity.Services.XamUInfrastructure.Init();
+      ...
+   }
+}
+```
+
+or:
+
+```csharp
+public class App
+{
+   public App()
+   {
       DependencyService.Register<INavigationService, FormsNavigationPageService>();
       ...
    }
