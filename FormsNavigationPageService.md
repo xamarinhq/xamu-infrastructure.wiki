@@ -2,6 +2,12 @@
 
 The `FormsNavigationPageService ` provides a simple implementation of the [INavigationService](INavigationService) interface by using the built-in Xamarin.Forms `NavigationPage` support.
 
+### Properties
+
+* `KeyComparer` : this is an `IEqualityComparer<object>` implementation which is used to compare registered keys with the passed page keys for `NavigateAsync`. You only need to provide this if the key type you are using is not naturally comparable.
+
+* `HideMasterPageOnNavigation` : A boolean value which controls what happens when a `NavigateAsync` method is called and the root page is a `MasterDetailPage`. When `true` (the default), the Master page is automatically hidden on a phone device to force the details page to be displayed. When `false`, the current master page view state is left unchanged. Change this property value if you want to control the master/detail view display in your code.
+
 ### Usage
 
 Pages are identified with string-based keys - typically stored as constants in a class. You register a _creator_ delegate function that returns a `Page` with the service and when the app requests to navigate to the given page-key, the delegate is called to return the page. That delegate could create a new page, return an existing page, or even cancel the navigation and perform some other action such as manipulate the `MasterDetailPage`.
@@ -9,7 +15,7 @@ Pages are identified with string-based keys - typically stored as constants in a
 To use this service, you must do several things:
 
 1. Register it as the implementation for `INavigationService`. This is typically done in the `App` constructor.
-2. Have a `NavigationPage` either as the `MainPage`, or as the first child of a `MasterDetailPage`.
+2. Have a `NavigationPage` either as the `MainPage`, or as the first child of the "details" page of a `MasterDetailPage`.
 3. Register the pages you want to navigate to.
 4. Use the service to request navigation
 
@@ -43,7 +49,7 @@ public class App
 
 #### Use a NavigationPage
 
-The Application main page must be a `NavigationPage`, or you can use a `MasterDetailPage` where either the `Master` or `Detail` property is set to a `NavigationPage`. It checks `Master` first.
+The Application main page must be a `NavigationPage`, or you can use a `MasterDetailPage` where the `Detail` property is set to a `NavigationPage`. If a `NavigationPage` is not found, an exception is thrown.
 
 #### Register your pages and actions
 
@@ -68,8 +74,11 @@ public class App
       MasterDetailPage mdPage = ...;
   
       INavigationService navService = DependencyService.Get<INavigationService>();
+      // Register a real page with the key
       navService.RegisterPage(AppPages.Page1, () => new Page1());
-      navService.RegisterPage(AppPages.Page2, () => { mdPage.IsPresented = false; return null; });
+      // Do some other action on the Navigate - in this case, show the "Master" page.
+      // Return null to cancel the NavigationService action.
+      navService.RegisterPage(AppPages.Page2, () => { mdPage.IsPresented = true; return null; });
      ...
    }
 }
@@ -90,3 +99,13 @@ public class MyViewModel
    }
 }
 ```
+
+Then `NavigateAsync` is called, the service will do several actions:
+
+1. If the root page is a `MasterDetailPage`, the app is running on a phone form-factor, and the `HideMasterPageOnNavigation` page is `true`, then the `MasterDetailPage.IsPresented` property is set to `false`.
+
+2. It looks up the passed page key object to find the creator delegate. If no registered key is found, then the navigation returns.
+
+3. It calls the delegate function to create the page.
+
+4. If a `Page` value is returned from the delegate, it calls the `NavigationPage` and performs a navigation. If `null` was returned, then it simply exits and assumes the app took care of the navigation. 
