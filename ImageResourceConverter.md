@@ -9,6 +9,7 @@ The `ImageResourceConverter` value converter can be used in XAML with a binding 
 * `Prefix` : an optional prefix to add to the generated value to identify the assembly, namespace and folder where the final embedded resource is located. You can get this value from the `Resource Id` property for the Embedded Resource properties in the IDE.
 
 ### Example
-```
+
+```csharp
 <Image Source="{Binding HeadShotId, Converter={converters:ImageResourceConverter Prefix=MyAssembly.Namespace.Folder}}" ... />
 ```
