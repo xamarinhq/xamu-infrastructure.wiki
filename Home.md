@@ -1,66 +1,15 @@
 # Initializing the library
-You can call the static `XamUInfrastructure.Init` method to do the common initialization tasks. This should only be called once. It registers each of the built-in implementations with the defined abstractions:
+You call the static `XamUInfrastructure.Init` method to do the common initialization tasks. This should only be called once. It registers each of the built-in implementations with the defined abstractions:
 
 * `FormsNavigationPageService` => `INavigationService`
 * `FormsMessageVisualizerService` => `IMessageVisualizerService`
 * `DependencyServiceWrapper` => `IDependencyService`
 
-```csharp
-// Initialize our services
-IDependencyService ds = XamarinUniversity.Services.XamUInfrastructure.Init();
-ds.Register<MainViewModel>();
-ds.Register<ISomeOtherService, SomeImplementation>();
-...
-```
+You can also replace the `IDependencyService` default by passing in a different implementation to the `XamUInfrastructure.Init` method. This method always returns the decided `IDependencyService` which you can cache off and use in your app, or retrieve from _anywhere_ in your code through the static `XamUInfrastructure.ServiceLocator` property.
 
-# Changing the Service Locator
-By default, the library uses the static `DependencyService` built into Xamarin.Forms. However, you can change this by supplying a different implementation of the `IDependencyService` abstraction to the `XamUInfrastructure.Init()` method. For example, you could wrap the [Unity Container](https://www.nuget.org/packages/Unity/).
+If you want to replace the other services, then just add them to the returned dependency service and they will replace the original registrations.
 
-First, turn it into a `IDependencyService`:
-
-```csharp
-public class UnityWrapper : IDependencyService
-{
-    UnityContainer container;
-
-    public UnityWrapper(UnityContainer container)
-    {
-       this.container = container;
-    }
-
-    public T Get<T>() where T : class
-    {
-        return container.Resolve<T>();
-    }
-
-    public void Register<T> () where T : class, new()
-    {
-        container.RegisterType<T>();
-    }
-
-    public void Register<T, TImpl> () 
-        where T : class
-        where TImpl : class, T, new()
-    {
-        container.RegisterType<T,TImpl>();
-    }
-}
-```
-
-Then, pass your implementation into the `Init` method:
-
-```csharp
-// Setup Unity
-var container = new UnityWrapper(new UnityContainer());
-
-// Initialize our services - pass in the container we want to use
-IDependencyService ds = XamarinUniversity.Services.XamUInfrastructure.Init(container);
-ds.Register<MainViewModel>();
-ds.Register<ISomeOtherService, SomeImplementation>();
-...
-```
-
-You can then retrieve this from _anywhere_ in your code through the static `XamUInfrastructure.ServiceLocator` property.
+See [XamUInfrastructure](XamUInfrastructure) for more details.
 
 # Available Types
 This is a list of the reusable classes included in the library. Most are independent and have not required dependencies on each other so you can pick and choose what you utilize in your code. For example you can choose to use the message visualizer service but not the navigation service.
