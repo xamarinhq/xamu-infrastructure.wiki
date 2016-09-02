@@ -5,6 +5,8 @@ The `IDependencyService` interface is a simple representation of a Service Locat
 ### Methods
 
 * `Get<T>` : returns a `T` object.
+* `Register<T> : registers a `T` object.
+* `Register<T,TImpl> : registers a `TImpl` object as a `T` abstraction.
 
 ```csharp
 /// <summary>
