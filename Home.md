@@ -5,8 +5,6 @@ You can call the static `XamUInfrastructure.Init` method to do the common initia
 * `FormsMessageVisualizerService` => `IMessageVisualizerService`
 * `DependencyServiceWrapper` => `IDependencyService`
 
-This is an _optional_ call - if you decide to use your own implementations, or want to use a different IoC container, then omit this call and register the services on your own. The static initializer returns the dependency service wrapper abstraction which you can pass around your app to locate services.
-
 ```csharp
 // Initialize our services
 IDependencyService ds = XamarinUniversity.Services.XamUInfrastructure.Init();
