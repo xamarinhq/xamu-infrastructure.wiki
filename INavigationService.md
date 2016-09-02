@@ -4,6 +4,10 @@ The `INavigationService` provides a simple abstraction for a navigation service 
 
 The pages are identified using string-based keys and must be registered in the app somewhere (typically in the `App` constructor).
 
+### Events
+* `Navigated` : raised when a new page navigation (push) occurs.
+* `NavigatedBack` : raised when a backwards page navigation (pop) occurs.
+
 ### Methods
 * `NavigateAsync` : navigates to a page specified by the string-based key. Can optionally provide the `BindingContext`.
 * `CanGoBack` : Returns true/false if a page is on the back-navigation stack.
@@ -18,12 +22,22 @@ The pages are identified using string-based keys and must be registered in the a
 public interface INavigationService
 {
     /// <summary>
+    /// Event raised when NavigateAsync is used.
+    /// </summary>
+    event EventHandler Navigated;
+
+    /// <summary>
+    /// Event raised when a GoBackAsync operation occurs.
+    /// </summary>
+    event EventHandler NavigatedBack;
+
+    /// <summary>
     /// Navigate to a page using the known key.
     /// </summary>
     /// <returns>The async.</returns>
     /// <param name="pageKey">Page key.</param>
     /// <param name="viewModel">View model.</param>
-    Task NavigateAsync(string pageKey, object viewModel = null);
+    Task NavigateAsync(object pageKey, object viewModel = null);
 
     /// <summary>
     /// Returns true/false whether we can go backwards on the Nav Stack.
@@ -43,7 +57,7 @@ public interface INavigationService
     /// <returns>Async response</returns>
     /// <param name="pageKey">Page key.</param>
     /// <param name="viewModel">View model.</param>
-    Task PushModalAsync(string pageKey, object viewModel = null);
+    Task PushModalAsync(object pageKey, object viewModel = null);
 
     /// <summary>
     /// Pops the last page off the modal stack
