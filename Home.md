@@ -7,7 +7,7 @@ You can call the static `XamUInfrastructure.Init` method to do the common initia
 
 This is an _optional_ call - if you decide to use your own implementations, or want to use a different IoC container, then omit this call and register the services on your own. The static initializer returns the dependency service wrapper abstraction which you can pass around your app to locate services.
 
-```
+```csharp
 // Initialize our services
 IDependencyService ds = XamarinUniversity.Services.XamUInfrastructure.Init();
 ds.Register<MainViewModel>();
@@ -20,7 +20,7 @@ By default, the library uses the static `DependencyService` built into Xamarin.F
 
 First, turn it into a `IDependencyService`:
 
-```
+```csharp
 public class UnityWrapper : IDependencyService
 {
     UnityContainer container;
@@ -51,7 +51,7 @@ public class UnityWrapper : IDependencyService
 
 Then, pass your implementation into the `Init` method:
 
-```
+```csharp
 // Setup Unity
 var container = new UnityWrapper(new UnityContainer());
 
