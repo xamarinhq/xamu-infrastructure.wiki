@@ -1,6 +1,6 @@
 ## IDependencyService
 
-The `IDependencyService` interface is a simple representation of a Service Locator.
+The `IDependencyService` interface is a simple representation of a Service Locator. The library provides a default implementation ([DependencyServiceWrapper](DependencyServiceWrapper) which wraps the Xamarin.Forms static `DependencyService`. However you can create your own and register it through the `XamUInfrastructure.Init` method.
 
 ### Methods
 
@@ -8,29 +8,35 @@ The `IDependencyService` interface is a simple representation of a Service Locat
 * `Register<T> : registers a `T` object.
 * `Register<T,TImpl> : registers a `TImpl` object as a `T` abstraction.
 
-```csharp
-/// <summary>
-/// Interface to wrap a ServiceLocator
-/// </summary>
-public interface IDependencyService
-{
-   /// <summary>
-   /// Register a specific type as an abstraction
-   /// </summary>
-   /// <typeparam name="T">The class to register</typeparam>
-   void Register<T> () where T : class, new();
+### Example
 
-   /// <summary>
-   /// Register a specific abstraction associated to a type.
-   /// </summary>
-   /// <typeparam name="T">The abstraction</typeparam>
-   /// <typeparam name="TImpl">The implementation</typeparam>
-   void Register<T, TImpl> () where T : class where TImpl : class, T, new();
-  
-   /// <summary>
-   /// Retrieve a specific implementation from the locator.
-   /// </summary>
-   /// <typeparam name="T">Type to look for</typeparam>
-   T Get<T>() where T : class;
+Here is a sample implementation that wraps the Microsoft Unity container:
+
+```csharp
+public class UnityWrapper : IDependencyService
+{
+    UnityContainer container;
+
+    public UnityWrapper(UnityContainer container)
+    {
+       this.container = container;
+    }
+
+    public T Get<T>() where T : class
+    {
+        return container.Resolve<T>();
+    }
+
+    public void Register<T> () where T : class, new()
+    {
+        container.RegisterType<T>();
+    }
+
+    public void Register<T, TImpl> () 
+        where T : class
+        where TImpl : class, T, new()
+    {
+        container.RegisterType<T,TImpl>();
+    }
 }
 ```
