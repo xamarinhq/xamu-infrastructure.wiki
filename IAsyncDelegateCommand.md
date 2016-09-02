@@ -10,7 +10,7 @@ This interface abstracts the asynchronous `ICommand` approach and provides acces
 /// <summary>
 /// Extension of ICommand which exposes a raise execute handler and async support.
 /// </summary>
-public interface IAsyncDelegateCommand : IDelegateCommand
+public interface IAsyncDelegateCommand : IAsyncDelegateCommand
 {
     Task ExecuteAsync (object parameter);
 }
@@ -18,7 +18,7 @@ public interface IAsyncDelegateCommand : IDelegateCommand
 /// <summary>
 /// Extension of ICommand which exposes a raise execute handler.
 /// </summary>
-public interface IAsyncDelegateCommand<T> : IDelegateCommand
+public interface IAsyncDelegateCommand<T> : IAsyncDelegateCommand<T>
 {
     Task ExecuteAsync (T parameter);
 }
