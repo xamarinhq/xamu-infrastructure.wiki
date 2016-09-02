@@ -8,7 +8,7 @@ This implements the [IDependencyService](IDependencyService) interface.
 
 ### Usage
 
-To use this wrapper, create an instance and cache it off as a `IDependencyService` in your code. Then use this to resolve dependencies.
+To use this wrapper, create an instance, or track the one returned from `XamUInfrastructure.Init` and cache it off as a `IDependencyService` in your code. Then use this to resolve dependencies.
 
 ```csharp
 public class MyViewModel
