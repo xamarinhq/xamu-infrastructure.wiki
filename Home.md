@@ -15,7 +15,7 @@ ds.Register<ISomeOtherService, SomeImplementation>();
 ...
 ```
 
-# Changing the Service Locator (DependencyService)
+# Changing the Service Locator
 By default, the library uses the static `DependencyService` built into Xamarin.Forms. However, you can change this by supplying a different implementation of the `IDependencyService` abstraction to the `XamUInfrastructure.Init()` method. For example, you could wrap the [Unity Container](https://www.nuget.org/packages/Unity/).
 
 First, turn it into a `IDependencyService`:
@@ -62,8 +62,12 @@ ds.Register<ISomeOtherService, SomeImplementation>();
 ...
 ```
 
+You can then retrieve this from _anywhere_ in your code through the static `XamUInfrastructure.ServiceLocator` property.
+
 # Available Types
 This is a list of the reusable classes included in the library. Most are independent and have not required dependencies on each other so you can pick and choose what you utilize in your code. For example you can choose to use the message visualizer service but not the navigation service.
+
+[XamUInfrastructure](XamUInfrastructure) - static class to initialize and retrieve the service locator.
 
 ## Commands
 * [NavigationCommands](NavigationCommands) - a static class which exposes static properties of the navigation commands.
