@@ -9,5 +9,7 @@ The `NavigationToCommand` is an `ICommand` implementation that uses the register
 ```
 <ContentPage ... xmlns:cmds="XamarinUniversity.Commands;assembly=XamU.Infrastructure" ...>
     ...
-   <Button Text="Go Back" Command="{x:Static cmds:NavigationCommands.NavigateBackCommand}" />
+   <Button Text="About" 
+        Command="{x:Static cmds:NavigationCommands.NavigateToCommand}"
+        CommandParameter="aboutPageKey" />
 ```
