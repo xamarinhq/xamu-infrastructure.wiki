@@ -2,7 +2,9 @@
 
 The `INavigationService` provides a simple abstraction for a navigation service usable with Xamarin.Forms. This allows a View Model to drive navigation based on commands or property changes. 
 
-The pages are identified using string-based keys and must be registered in the app somewhere (typically in the `App` constructor).
+The pages are identified using object-based keys and must be registered in the app somewhere (typically in the `App` constructor).
+
+The library provides a default implementation based on the Xamarin.Forms `NavigationPage` class in [FormsNavigationPageService](FormsNavigationPageService).
 
 ### Events
 * `Navigated` : raised when a new page navigation (push) occurs.
