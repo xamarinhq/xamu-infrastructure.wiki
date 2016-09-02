@@ -2,6 +2,10 @@
 
 The `FormsNavigationPageService ` provides a simple implementation of the [INavigationService](INavigationService) interface by using the built-in Xamarin.Forms `NavigationPage` support.
 
+### Events
+* `Navigated` : raised when a `NavigateAsync` occurs to a real page. This is _not_ raised if the navigation is canceled or the page key does not exist. The `sender` for the event is the `INavigationService`.
+* `NavigatedBack` : raised when a `GoBackAsync` occurs and a page is popped off the navigation stack. The `sender` for the event is the `INavigationService`.
+
 ### Properties
 
 * `KeyComparer` : this is an `IEqualityComparer<object>` implementation which is used to compare registered keys with the passed page keys for `NavigateAsync`. You only need to provide this if the key type you are using is not naturally comparable.
