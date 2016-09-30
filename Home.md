@@ -28,7 +28,7 @@ This is a list of the reusable classes included in the library. Most are indepen
 * [EventToCommandBehavior](EventToCommandBehavior) - used to handle a .NET event as a Command.
 * [PickerBindBehavior](PickerBindBehavior) - used to data bind a `Picker` to a set of properties in a ViewModel.
 * [NumericValidationBehavior](NumericValidationBehavior) - restricts an `Entry` to only support numeric values.
-* [EffectBehavior](EffectBehavior) - adds an Effect to a control.
+* [EffectBehavior](EffectBehavior) - adds an `Effect` to a control.
 
 ## Controls
 * [ItemsControl](ItemsControl) - a simple bindable template creator which will instantiate a set of `Label` elements or `DataTemplate` driven elements from a bound list. Similar to a `ListView`, but the produced content is not scrollable, nor does it provide any interactivity outside the generate content.
