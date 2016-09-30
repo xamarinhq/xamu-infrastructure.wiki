@@ -9,7 +9,7 @@ You must supply two values:
 * `Name` : a `string` representing the name of the `Effect`.
 
 ### Example
-In the following example, the `Group` value is the value defined by the `ResolutionGroupName` attribute of the `Effect`, and the `Name` value is the value defined by the `ExportEffect` attribute of the `Effect`:
+In the following example, the `Group` value is the value of the `ResolutionGroupName` attribute of the `Effect`, and the `Name` value is the value of the `ExportEffect` attribute of the `Effect`:
 
 ```xaml
 <Page xmlns:inf="clr-namespace:XamarinUniversity.Infrastructure;assembly=XamU.Infrastructure" ...>
