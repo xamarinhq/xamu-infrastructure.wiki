@@ -13,7 +13,7 @@ In the following example, the `Group` value is the value defined by the `Resolut
 
 ```xaml
 <Page xmlns:inf="clr-namespace:XamarinUniversity.Infrastructure;assembly=XamU.Infrastructure" ...>
-...
+	...
 	<Label Text = "Label Shadow Effect">
 		<Label.Behaviors>
 			<inf:EffectBehavior Group="Xamarin" Name="LabelShadowEffect" />
