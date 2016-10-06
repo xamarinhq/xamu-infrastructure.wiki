@@ -35,6 +35,7 @@ This is a list of the reusable classes included in the library. Most are indepen
 
 ## Value Converters
 * [DebugConverter](DebugConverter) - a value converter which outputs the `Convert` and `ConvertBack` to the debug console.
+* [EventArgsConverter](EventArgsConverter) - a value converter for the [EventToCommandBehavior](EventToCommandBehavior) class which can pull out a single public property or field to pass to the `ICommand`.
 * [IntegerToBooleanConverter](IntegerToBooleanConverter) - a value converter which converts an integer value into a boolean.
 * [NotBooleanConverter](NotBooleanConverter) - a value converter which flips the value of a boolean.
 * [NullOrEmptyBooleanConverter](NullOrEmptyBooleanConverter) - a value converter which takes an object/string and turns it into a boolean.
