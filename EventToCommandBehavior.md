@@ -17,6 +17,8 @@ By default, no parameter is passed to the command (e.g. `null`). However, two ad
 
 `EventArgsConverter` overrides `CommandParameter` - so if the former is set, the latter will not be used.
 
+There is a built-in value converter [EventArgsConverter](EventArgsConverter) which can pull out a single property or field from a class and return it. For example to the retrieve the `Item` from the `ItemTappedEventArgs`. Alternatively, you can create your own `IValueConverter` as shown below.
+
 ### Example
 In the following example, the `MyCommand` command would be located on the `BindingContext` of the associated `Label`.
 
