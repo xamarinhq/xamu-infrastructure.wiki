@@ -78,11 +78,15 @@ public class App
       MasterDetailPage mdPage = ...;
   
       INavigationService navService = DependencyService.Get<INavigationService>();
+
+      // Get the implementation so we can register our pages. Consumers just navigating to a page
+      // won't do this - we only do this as part of our initialization.
+      var rnavService = (FormsNavigationPage) navService;
       // Register a real page with the key
-      navService.RegisterPage(AppPages.Page1, () => new Page1());
+      rnavService.RegisterPage(AppPages.Page1, () => new Page1());
       // Do some other action on the Navigate - in this case, show the "Master" page.
       // Return null to cancel the NavigationService action.
-      navService.RegisterPage(AppPages.Page2, () => { mdPage.IsPresented = true; return null; });
+      rnavService.RegisterPage(AppPages.Page2, () => { mdPage.IsPresented = true; return null; });
      ...
    }
 }
