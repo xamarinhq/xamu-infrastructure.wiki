@@ -7,7 +7,7 @@ The `NavigationToCommand` is an `ICommand` implementation that uses the register
 ### Example
 
 ```
-<ContentPage ... xmlns:cmds="XamarinUniversity.Commands;assembly=XamU.Infrastructure" ...>
+<ContentPage ... xmlns:cmds="clr-namespace:XamarinUniversity.Commands;assembly=XamU.Infrastructure" ...>
     ...
    <Button Text="About" 
         Command="{x:Static cmds:NavigationCommands.NavigateTo}"
