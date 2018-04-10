@@ -28,6 +28,6 @@ The `ItemsControl` control is a simple, bindable template creator which will ins
                ...
          </StackLayout>
       </DataTemplate>
-   </xamucontrols:ItemsControl.ItemTemplate>
+   </xamucontrols:ItemsControl.ItemsTemplate>
 </xamucontrols:ItemsControl>
 ```
