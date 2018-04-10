@@ -7,7 +7,7 @@ The `ItemsControl` control is a simple, bindable template creator which will ins
 * `PlaceholderText` : a `string` which is displayed when there is no data to render.
 * `ItemsSource` : the collection of data to render. This can be any `IEnumerable` type.
 * `ItemStyle` : the `Style` applied to any generated `Label` elements, including the placeholder text. If not supplied, the default `Style` for `Label` is used. This can be used to customize the generated labels.
-* `ItemsTemplate` : the `DataTemplate` or `DataTemplateSelector` used to create the visualization for each item in the `ItemsSource` collection. If not supplied, simple `Label` elements are generated and `ToString` is executed on each object to provide the text.
+* `ItemTemplate` : the `DataTemplate` or `DataTemplateSelector` used to create the visualization for each item in the `ItemsSource` collection. If not supplied, simple `Label` elements are generated and `ToString` is executed on each object to provide the text.
 
 ### Example
 
@@ -20,7 +20,7 @@ The `ItemsControl` control is a simple, bindable template creator which will ins
    PlaceholderText="{Binding Title, StringFormat='No {0} Entered'}">
 
    <!-- System inflates one of these for every item in Entries collection -->
-   <xamucontrols:ItemsControl.ItemsTemplate>
+   <xamucontrols:ItemsControl.ItemTemplate>
       <DataTemplate>
          <StackLayout>
             <Label Text="{Binding Details}" />
@@ -28,6 +28,6 @@ The `ItemsControl` control is a simple, bindable template creator which will ins
                ...
          </StackLayout>
       </DataTemplate>
-   </xamucontrols:ItemsControl.ItemsTemplate>
+   </xamucontrols:ItemsControl.ItemTemplate>
 </xamucontrols:ItemsControl>
 ```
