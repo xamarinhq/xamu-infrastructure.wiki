@@ -16,12 +16,11 @@ In the following example, the `TheCommand` command would be located on the `Bind
 <Page xmlns:inf="clr-namespace:XamarinUniversity.Infrastructure;assembly=XamU.Infrastructure" 
       xmlns:cvt="clr-namespace:XamarinUniversity.Converters;assembly=XamU.Infrastructure" ...>
 ...
-<ListView ...>
-   <ListView.Behaviors>
-      <inf:EventToCommandBehavior
-           EventName = "ItemTapped" Command="{Binding TheCommand}">
-           <cvt:EventArgsConverter PropertyName="Item" />
-      </inf:EventToCommandBehavior>
-   </ListView.Behaviors>
-</ListView>
+<ListView.Behaviors>
+   <inf:EventToCommandBehavior EventName="ItemTapped" Command="{Binding TheCommand}">
+      <inf:EventToCommandBehavior.EventArgsConverter>
+         <cvt:EventArgsConverter PropertyName="Item" />
+      </inf:EventToCommandBehavior.EventArgsConverter>
+   </inf:EventToCommandBehavior>
+</ListView.Behaviors>
 ```
