@@ -59,6 +59,7 @@ This is a list of the reusable classes included in the library. Most are indepen
 * [IDependencyService](IDependencyService) - an abstraction over a typical Service Locator such as Xamarin.Forms `DependencyService`.
 * [IMessageVisualizerService](IMessageVisualizerService) - an abstraction over a "MessageBox" display such as Xamarin.Forms `Page.DisplayAlert`.
 * [INavigationService](INavigationService) - an abstraction for a basic navigation service using string-based keys to represent the pages you can navigate to.
+* [IViewModelNavigationInit](IViewModelNavigationInit) - an interface to provide async initialization to view models, and to pass parameters in as part of navigation.
 
 ## Markup Extensions
 * [DependencyServiceExtension](DependencyServiceExtension) - a XAML extension to use `DependencyService.Get<T>` to fill in a property value.
@@ -70,6 +71,8 @@ This is a list of the reusable classes included in the library. Most are indepen
 * [DelegateCommand](DelegateCommand) - an implementation of `IDelegateCommand`. Useful to avoid dependencies in your ViewModels on Xamarin.Forms.
 * [PropertyObserver](PropertyObserver) - a fluid property observer which lets you easily monitor `PropertyChange` notifications on child ViewModels.
 * [SimpleViewModel](SimpleViewModel) - a base ViewModel implementation for MVVM which supports property change notifications.
+
+You can [create and pass parameters to View Models](Assigning-View-Models-and-passing-parameters) in several ways.
 
 ## Services
 * [DependencyServiceWrapper](DependencyServiceWrapper) - a wrapper around Xamarin.Forms static `DependencyService` class to turn it into a service based on `IDependencyService`.
