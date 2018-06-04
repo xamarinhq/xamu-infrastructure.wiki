@@ -1,23 +1,30 @@
 # Assigning View Models and passing parameters
 
-There are two approaches you can use when assigning view models. 
+There are two approaches you can use when assigning view models.
+
+> **Note**: These implementation details are specific to the [FormsNavigationService](FormsNavigationService) implementation. If you are using your own navigation service, these instructions might not apply.
 
 ## Assigning the view model as part of the navigation.
 
 The first is where you pass the view model as the state parameter to one of the navigation APIs. In this case, the `Page` should _not_ assign it's own `BindingContext`.
 
 ```csharp
-// Called with VM as "state" parameter. In this case, the passed stateParameter will be null in InitializeAsync.
+// Called with VM as "state" parameter. In this case, the 
+// passed stateParameter will be null in InitializeAsync.
 var navService = ...;
 await navService.NavigateAsync(SomePageKey, new MyViewModel());
 ```
 
-In this case, the navigation service will note that the `BindingContext` is `null` on the identified page, and it will use the passed `state` object. If the object implements `IViewModelNavigationInit`, it will be called prior to navigation.
+In this case, the navigation service will note that the `BindingContext` is `null` on the identified page, and it will use the passed `state` object. If the object implements [IViewModelNavigationInit](IViewModelNavigationInit), it will be called prior to navigation.
 
 This approach lets you setup the view model object however you need to - passing parameters by setting properties or even as constructor parameters. For example:
 
 ```csharp
-var childViewModel = new ChildViewModel { Item = this.SelectedItem, User = this.LoggedOnUser, ... };
+var childViewModel = new ChildViewModel { 
+   Item = this.SelectedItem, 
+   User = this.LoggedOnUser, 
+   ... 
+};
 await navService.NavigateAsync(SomePageKey, childViewModel);
 ```
 
@@ -35,14 +42,16 @@ The second approach is to assign the view model as part of the `Page` constructi
 With this approach, the `Page` will have a `BindingContext` assigned already and the `FormsNavigationService` implementation will detect this and _not_ assign it from the passed `state` parameter. Instead, the state will be forwarded to the `IViewModelNavigationInit.InitializeAsync` method (if present). This allows parameters to be passed to the view model:
 
 ```csharp
-MyParameters someParameters = ...; // could be dynamic, Tuple, simple or complex value..
+// could be dynamic, Tuple, simple or complex value..
+MyParameters someParameters = ...; 
+// Passed as "object" value.
 await navService.NavigateAsync(SomePageKey, someParameters);
 ```
 
-Then we can get the passed parameters as part of the `InitializeAsync` implementation:
+Then we can get the passed parameters as part of the `InitializeAsync` implementation. Here we implement the interface directly, but you can also rely on the [SimpleViewModel](SimpleViewModel) override as well if you are using it as a base class for your view models.
 
 ```csharp
-public class ChildViewModel : IViewModelNavigationInit  // or SimpleViewMOdel
+public class ChildViewModel : IViewModelNavigationInit
 {
    ...
    public Task InitializeAsync(object stateParameter)
