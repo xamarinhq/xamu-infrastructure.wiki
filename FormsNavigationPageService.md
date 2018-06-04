@@ -2,6 +2,8 @@
 
 The `FormsNavigationPageService ` provides a simple implementation of the [INavigationService](INavigationService) interface by using the built-in Xamarin.Forms `NavigationPage` support.
 
+This service will attempt to assign a view model to the `Page` if one is not already assigned (it looks at the `BindingContext` and if it's `null`, assigns the passed `state` parameter) - see the [creating view models](Assigning-View-Models-and-passing-parameters) page for more details. You can also provide async initialization for your view models through the [IViewModelNavigationInit](IViewModelNavigationInit) interface.
+
 ### Events
 * `Navigated` : raised when a `NavigateAsync` occurs to a real page. This is _not_ raised if the navigation is canceled or the page key does not exist. The `sender` for the event is the `INavigationService`.
 * `NavigatedBack` : raised when a `GoBackAsync` occurs and a page is popped off the navigation stack. The `sender` for the event is the `INavigationService`.
