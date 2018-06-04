@@ -1,5 +1,5 @@
 # IViewModelNavigationInit
-The `IViewModelNavigationInit` interface is used to provide an method-based initialization when a view model is about to be used by a `Page`. This interface should be implemented by the view model and is invoked by the `FormsNavigationPageService` when the `NavigateAsync` and `PushModalAsync` methods are utilized. This interface is already implemented in the `SimpleViewModel` implementation - you can override the `IntializeAsync` method.
+The `IViewModelNavigationInit` interface is used to provide an method-based initialization when a view model is about to be used by a `Page`. This interface should be implemented by the view model and is invoked by the [FormsNavigationPageService](FormsNavigationPageService) when the `NavigateAsync` and `PushModalAsync` methods are utilized. This interface is already implemented in the `SimpleViewModel` implementation - you can override the `IntializeAsync` method.
 
 > *Note*: The navigation service will call this implementation (if present) on whatever view model is used by the `Page`. This can be the `state` parameter passed in (which is assigned as the view model), or it can be a view model created by the `Page` and associated to the `BindingContext` in the constructor of the `Page`.
 
